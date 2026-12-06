@@ -1,18 +1,24 @@
 # Reel del torneo: material
 
-Meta: reel de ~45 s, divertido y con ritmo, con acabado de buena producción.
+Meta: reel vertical (9:16) de ~45 s, divertido y con ritmo, con música y efectos.
 
 ## Tomas en bruto (`raw/`)
 
-Todas: 910x512, 30 fps, H.264, **sin audio**, dron.
+| Archivo | Formato | Dur. | Contenido | Uso en el reel |
+|---|---|---|---|---|
+| Video_01.mp4 | 512x910 vertical, con audio | 6.4 s | Chip frente a la torre; el golpe cae en el s 2.50 | Chip sincronizado al beat (12.5 a 14 s) |
+| Video_02.mp4 | 464x832 vertical, con audio | 21.0 s | Teléfono en el green, bandera y grupo a lo lejos; muy movido | Sin usar |
+| Video_03.mp4 | 910x512 dron | 10.9 s | Cenital: baja girando sobre los carritos | Apertura (0 a 2 s) y corte rápido |
+| Video_04.mp4 | 910x512 dron | 11.8 s | Cenital: sube desde los carritos, saludan a cámara | Drops A y B |
+| Video_05.mp4 | 910x512 dron | 9.3 s | Cenital: sube desde el grupo sentado | Drop B y respiro final |
+| Video_06.mp4 | 910x512 dron | 22.1 s | Grupo sentado bajo los árboles; el dron se aleja | Drop B y respiro final |
+| Video_07.mp4 | 910x512 dron | 10.2 s | Cenital: baja al grupo y cierra en un saludo | Drop A |
+| Video_08.mp4 | 910x512 dron | 12.6 s | Se acerca a los carritos con los edificios de fondo; el grupo celebra; selfie | Intro, drop A, foto final |
+| Video_09.mp4 | 910x512 dron | 11.2 s | Vuelo bajo siguiendo a jugadores | Intro y drop A |
+| Video_10.mp4 | 910x512 dron | 10.0 s | Se aleja de los jugadores en el green | Drop A y cierre |
+| Video_11.mp4 | 910x512 dron | 11.0 s | Cenital: jugadores y sus sombras | Intro |
+| Video_12.mp4 | 910x512 dron | 13.1 s | Se acerca al grupo sentado bajo los árboles | "PURA BUENA VIBRA", foto final |
+| Clip_A.mov | 464x832 vertical, 60 fps, con audio | 23.6 s | Salida desde el tee (impacto en el s 1.42) y un segundo swing (s 15 a 16.5) | Cámara lenta al primer drop (8 s) |
+| Clip_B.mov | 1024x576, con audio | 19.6 s | Putt que entra; la celebración arranca en el s 6.6 (gritos reales) | "¿ENTRA...?" y "¡ADENTRO!" (22 a 28 s) |
 
-| Archivo | Dur. | Contenido | Uso posible en el reel |
-|---|---|---|---|
-| Video_07.mp4 | 10.2 s | Cenital: el dron baja sobre el grupo sentado bajo un árbol; cierra en un jugador de gorra que saluda a cámara | Momento de convivencia; el cierre en primer plano sirve de remate |
-| Video_08.mp4 | 12.6 s | Vista frontal desde lejos: carritos en el fairway con los edificios de fondo; el dron se acerca y el grupo celebra. Termina con una selfie con el dron | **Apertura** (plano de ubicación con la ciudad) + subidón cuando celebran |
-| Video_09.mp4 | 11.2 s | Vuelo bajo siguiendo a jugadores que caminan por el fairway, cielo azul | Transición o relleno con movimiento |
-| Video_10.mp4 | 10.0 s | El dron se aleja de los jugadores en el green; uno abre los brazos | Plano amplio que muestra el campo; buen cierre |
-| Video_11.mp4 | 11.0 s | Cenital siguiendo a jugadores y sus sombras junto al carrito | Plano gráfico, sirve para cortar al ritmo |
-| Video_12.mp4 | 13.1 s | El dron se acerca a un grupo sentado bajo los árboles hasta un primer plano de sonrisas | Plano del equipo o de cierre |
-
-Pendiente: más tomas que va a mandar el usuario.
+Clip_A y Clip_B se subieron con nombre UUID: `51f305a6-....mov` y `37d732ac-....mov`.
