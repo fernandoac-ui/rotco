@@ -214,14 +214,21 @@ class Upscaler:
 
 UP = None
 
-def render_crop(frame, x0, y0, cw, ch, out_w=W, out_h=H, shake=(0, 0)):
-    """crop rect (float, source px) -> out_w x out_h, using SR on the bbox when enabled."""
+SR_BLEND = float(os.environ.get('SR_BLEND', '0.6'))
+
+def render_crop(frame, x0, y0, cw, ch, out_w=W, out_h=H, shake=(0, 0), mode='blend'):
+    """crop rect (float, source px) -> out_w x out_h. With SR enabled, blends the AI-upscaled
+    image with a classic Lanczos+unsharp upscale (SR_BLEND = SR weight) so faces stay natural."""
+    if mode == 'blend' and UP.sess is not None and SR_BLEND < 1.0:
+        sr = render_crop(frame, x0, y0, cw, ch, out_w, out_h, shake, mode='sr')
+        lz = render_crop(frame, x0, y0, cw, ch, out_w, out_h, shake, mode='lz')
+        return sr * SR_BLEND + lz * (1 - SR_BLEND)
     sh, sw = frame.shape[:2]
     pad = 4
     bx0 = int(max(0, math.floor(x0) - pad)); by0 = int(max(0, math.floor(y0) - pad))
     bx1 = int(min(sw, math.ceil(x0 + cw) + pad)); by1 = int(min(sh, math.ceil(y0 + ch) + pad))
     patch = frame[by0:by1, bx0:bx1]
-    up, f = UP(patch)
+    up, f = (patch, 1) if mode == 'lz' else UP(patch)
     up = up.astype(np.float32)
     # affine: out (X,Y) -> patch-upscaled coords
     sx = cw * f / out_w; sy = ch * f / out_h
@@ -299,7 +306,7 @@ def grade(img, clip, n):
     r, g, b = cv2.split(img)
     img = cv2.merge([cv2.LUT(r, LUT[0]), cv2.LUT(g, LUT[1]), cv2.LUT(b, LUT[2])]).astype(np.float32)
     img *= VIG
-    img += GRAIN[n % 8] * 4.5
+    img += GRAIN[n % 8] * 3.5
     return img
 
 # ---------------------------------------------------------------- text
@@ -544,8 +551,8 @@ def main():
         return
     n0, n1 = int(round(a.t_from * FPS)), int(round(a.t_to * FPS))
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
-                            '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium' if not a.preview else 'veryfast',
-                            '-crf', '16' if not a.preview else '23', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
+                            '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow' if not a.preview else 'veryfast',
+                            '-crf', '19' if not a.preview else '23', '-maxrate', '14M', '-bufsize', '28M', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
                             a.out], stdin=subprocess.PIPE)
     cur = None; t_start = time.time()
     for n in range(n0, n1):
