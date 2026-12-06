@@ -53,7 +53,7 @@ class FrameSource:
         if key in self.cache:
             return
         # drop older ranges of other clips to bound memory
-        if len(self.cache) > 8:
+        if len(self.cache) > getattr(self, 'cap', 8):
             self.cache.pop(next(iter(self.cache)))
         cmd = ['ffmpeg', '-v', 'error', '-i', c['path'], '-vf', f"select='between(n\\,{n0}\\,{n1})'",
                '-fps_mode', 'passthrough', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']
