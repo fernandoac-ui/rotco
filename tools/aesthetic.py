@@ -17,15 +17,16 @@ W, H = reel.W, reel.H
 DUR = 23.6
 reel.SR_BLEND = 0.5
 
-w_, h_, f_ = probe(os.path.join(RAW, 'Clip_C.mov'))
-CLIPS['Clip_C'] = dict(path=os.path.join(RAW, 'Clip_C.mov'), w=w_, h=h_, fps=f_)
+for _c in ['Clip_C', 'Clip_D']:
+    w_, h_, f_ = probe(os.path.join(RAW, _c + '.mov'))
+    CLIPS[_c] = dict(path=os.path.join(RAW, _c + '.mov'), w=w_, h=h_, fps=f_)
 
 # music: audio/aes_music_b.mp3 (84 BPM, bars at 1.47 + 2.86k, drums in ~10.5, outro from ~20.1)
 SEGS = [
     Seg(0.00, 2.90, 'Video_08', (0.0, 2.32), cx=0.5, zoom=[(0, 1.04), (2.9, 1.0)]),
     Seg(2.90, 5.76, 'Video_11', (6.0, 8.29), cx=[(0, 0.55), (2.86, 0.5)]),
     Seg(5.76, 8.62, 'Video_01', (0.9, 3.19), zoom=[(0, 1.04), (2.86, 1.12)], cy=0.5),
-    Seg(8.62, 10.05, 'Video_06', (0.0, 1.14), cx=0.5, zoom=[(0, 1.0), (1.43, 1.05)]),
+    Seg(8.62, 10.05, 'Clip_D', (0.0, 1.14), cx=[(0, 0.36), (1.43, 0.38)], zoom=[(0, 1.0), (1.43, 1.04)]),
     Seg(10.05, 12.91, 'Clip_A', (0.844, 1.988), cx=0.42, cy=0.58, zoom=[(0, 1.12), (2.86, 1.2)]),
     Seg(12.91, 14.34, 'Video_09', (0.0, 1.14), cx=0.45),
     Seg(14.34, 15.77, 'Video_03', (5.0, 6.14), cx=0.5),
@@ -165,6 +166,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('out'); ap.add_argument('--preview', action='store_true')
     ap.add_argument('--model', default=''); ap.add_argument('--frames', default='')
+    ap.add_argument('--splice', default='', help='existing render: reuse its frames outside --range')
+    ap.add_argument('--range', default='', help='a,b seconds to re-render when splicing')
     a = ap.parse_args()
     reel.UP = reel.Upscaler(None if a.preview else a.model)
     reel.FS.cache.clear(); reel.FS.cap = 100
@@ -179,11 +182,20 @@ def main():
     N = int(round(DUR * FPS))
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
                             '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast' if a.preview else 'slow',
-                            '-crf', '23' if a.preview else '19', '-maxrate', '14M', '-bufsize', '28M',
+                            '-crf', '23' if a.preview else ('17' if a.splice else '19'), '-maxrate', '14M', '-bufsize', '28M',
                             '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', a.out],
                            stdin=subprocess.PIPE)
     t0 = time.time()
+    dec = None
+    if a.splice:
+        ra, rb = [float(v) for v in a.range.split(',')]
+        dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', a.splice, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
+                               stdout=subprocess.PIPE)
     for n in range(N):
+        if dec is not None:
+            old = dec.stdout.read(W * H * 3)
+            if not (ra <= n / FPS < rb) and len(old) == W * H * 3:
+                enc.stdin.write(old); continue
         enc.stdin.write(render_frame(n).tobytes())
         if n % 24 == 0:
             el = time.time() - t0
