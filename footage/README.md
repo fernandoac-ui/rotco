@@ -21,6 +21,8 @@ Meta: reel vertical (9:16) de ~45 s, divertido y con ritmo, con música y efecto
 | Clip_A.mov | 464x832 vertical, 60 fps, con audio | 23.6 s | Salida desde el tee (impacto en el s 1.42) y un segundo swing (s 15 a 16.5) | Cámara lenta al primer drop (8 s) |
 | Clip_B.mov | 1024x576, con audio | 19.6 s | Putt que entra; la celebración arranca en el s 6.6 (gritos reales) | "¿ENTRA...?" y "¡ADENTRO!" (22 a 28 s) |
 | Clip_D.mov | 910x512 dron | 10.6 s | Otra toma del grupo sentado bajo el árbol; el dron se aleja | Aesthetic: reemplaza la toma de 8.6 a 10 s |
-| IMG_9823.mov | 1080x1920 vertical HDR (HLG, iPhone), 30 fps | 13.8 s | Práctica en el driving range al amanecer: swing entre el s 3.0 y el 4.6, cielo naranja | Pendiente |
+| IMG_9823.mov | 1080x1920 vertical HDR (HLG, iPhone), 30 fps | 13.8 s | Práctica en el driving range al amanecer: swing entre el s 3.0 y el 4.6, cielo naranja | Tracer (`tracer_swing.mp4`) y teaser de Cadii para Story |
 
 Clip_A y Clip_B se subieron con nombre UUID: `51f305a6-....mov` y `37d732ac-....mov`.
+
+Logos de Cadii (PNG con fondo transparente, azul marino #01183F) en `brand/`: `cadii_wordmark.png` (letras en cursiva) y `cadii_pajaro.png` (pajarito con bolsa de golf).
