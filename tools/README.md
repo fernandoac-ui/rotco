@@ -18,3 +18,16 @@ Estructura musical (120 BPM): build de 0 a 8 s, drop A de 8 a 22, putt de 22 a 2
   - Video: `python3 tools/teaser.py build/teaser_video.mp4`
 - `mix_teaser.sh`: sonido real del golpe y del amanecer, música `teaser_music_b.mp3`, whoosh en el fundido y brillo en el logo; normaliza a -14 LUFS. La versión sin música aplica la misma ganancia: `tools/mix_teaser.sh build/mix_teaser_nomusic.wav --no-music 3.82`
 - Tipografía Cormorant Garamond Medium Italic (licencia OFL) en `fonts/`; COMING SOON en Inter Medium.
+
+# Tracer de putt
+
+- `putt_tracer.py`: línea azul marino sobre el green para `IMG_6779.mov`, con la cámara en mano.
+  - Análisis (se guarda en `build/putt_cache.pkl`):
+    - Candidatos de bola amarilla con min(R,G) − B > 120.
+    - Movimiento de cámara: homografía del plano del green, registrada directo contra el cuadro 130. Solo usa puntos del pasto y excluye al jugador; las bolas fijas quedan estables a ~1 px.
+    - Seguimiento de la bola con predicción de velocidad. Ignora las dos bolas que ya estaban junto a la bandera lejana.
+  - Render:
+    - La trayectoria suavizada se proyecta en cada cuadro.
+    - El ancho se adelgaza con la perspectiva (diámetro de la bola = 0.081 × (y − 877)).
+    - Solo se pinta donde hay pasto, así que el putter, el bastón, los zapatos y la bola quedan delante de la línea.
+  - Uso: `python3 tools/putt_tracer.py entregables/tracer_putt.mp4 --start 2.4 --end 9.1`, o `--frames 4.6,6.2` para fotogramas sueltos.
