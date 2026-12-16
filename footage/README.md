@@ -23,6 +23,7 @@ Meta: reel vertical (9:16) de ~45 s, divertido y con ritmo, con música y efecto
 | Clip_D.mov | 910x512 dron | 10.6 s | Otra toma del grupo sentado bajo el árbol; el dron se aleja | Aesthetic: reemplaza la toma de 8.6 a 10 s |
 | IMG_9823.mov | 1080x1920 vertical HDR (HLG, iPhone), 30 fps | 13.8 s | Práctica en el driving range al amanecer: swing entre el s 3.0 y el 4.6, cielo naranja | Tracer (`tracer_swing.mp4`) y teaser de Cadii para Story |
 | IMG_6779.mov | 1080x1920 vertical HDR (HLG, iPhone), 30 fps, cámara en mano | 9.1 s | Putt en el green de práctica: golpe en el cuadro 130 (4.33 s); la bola rueda alejándose con doble quiebre hacia una bandera lejana | Tracer de putt (`tracer_putt.mp4`) |
+| IMG_0071.mov | 1080x1920 vertical HDR (HLG, iPhone), 30 fps, cámara en mano | 10.8 s | Golpe de salida visto desde atrás, con el skyline al fondo: impacto entre los cuadros 161 y 162 (5.39 s); la bola se ve hasta el cuadro 195 y luego se pierde en el cielo | Tracer de referencia para comparar con la app de Cadii (`tracer_IMG_0071.mp4`) |
 
 Clip_A y Clip_B se subieron con nombre UUID: `51f305a6-....mov` y `37d732ac-....mov`.
 
